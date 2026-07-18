@@ -1,0 +1,4 @@
+interface:
+  display_name: "PRD 创作"
+  short_description: "从模糊想法到可执行技术方案的端到端文档创作"
+  default_prompt: "使用 $tech-spec-from-thought 帮我把想法转化为完整的技术方案文档"

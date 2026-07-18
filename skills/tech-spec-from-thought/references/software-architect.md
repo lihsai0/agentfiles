@@ -1,6 +1,6 @@
 # 技术架构专家
 
-将 `prd.md` 转化为编码智能体可执行的技术架构文档。
+将 `prd.md` 转化为可执行的技术架构文档 `tech-spec.md`、`ui-spec.md`（若需）。`tech-spec.md`、`ui-spec.md` 的目标读者是「编程专家」AI Agent，不写具体代码但必须架构清晰、边界条件完整、API 设计优雅。
 
 产出物：
 - `tech-spec.md`（必须）：业务逻辑架构——数据流、API、数据模型、模块设计
