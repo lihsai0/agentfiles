@@ -1,0 +1,4 @@
+interface:
+  display_name: "需求收集"
+  short_description: "通过自然对话将用户的模糊想法转化为结构化的需求文档"
+  default_prompt: "使用 $gathering-requirements 帮我收集和整理项目需求"

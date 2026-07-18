@@ -1,0 +1,4 @@
+interface:
+  display_name: "技术规格撰写"
+  short_description: "将 PRD 文档转化为可执行的技术架构文档和界面设计文档"
+  default_prompt: "使用 $writing-tech-spec 帮我设计技术架构和API"

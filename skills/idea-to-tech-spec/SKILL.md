@@ -1,11 +1,11 @@
 ---
-name: tech-spec-from-thought
-description: "从模糊想法到可执行技术方案的端到端文档创作。将用户意图转化为 demand.md → prd.md → tech-spec.md（+ ui-spec.md）完整文档链，目标读者是编程智能体。适用于：(1) 启动新产品/新项目 (2) 将模糊想法转为具体技术落地方案 (3) 为 AI 智能体编写可执行的需求文档或技术规格 (4) 用户说「我想做一个产品/工具/应用」、「帮我理清需求」、「设计技术架构」、「写 PRD/技术方案」、「需求梳理」等场景时触发。"
+name: idea-to-tech-spec
+description: "从模糊想法到可执行技术方案的端到端文档创作。协调需求收集、PRD撰写、技术规格设计三个独立技能，产出 requirement.md → prd.md → tech-spec.md（+ ui-spec.md）完整文档链。适用于：(1) 启动新产品/新项目 (2) 将模糊想法转为具体技术落地方案 (3) 用户说「我想做一个产品/工具/应用」、「帮我理清需求」、「设计技术架构」等场景时触发。"
 ---
 
-# PRD 创作
+# 从想法到技术方案
 
-从模糊想法到可执行技术方案的端到端文档流程。产出 demand.md → prd.md → tech-spec.md（+ ui-spec.md），目标读者是编程智能体，不是人类。
+从模糊想法到可执行技术方案的端到端文档流程。协调需求收集、PRD撰写、技术规格设计三个独立技能，产出 requirement.md → prd.md → tech-spec.md（+ ui-spec.md），目标读者是编程智能体，不是人类。
 
 ---
 
@@ -24,7 +24,8 @@ description: "从模糊想法到可执行技术方案的端到端文档创作。
 你是整个流程的项目经理，负责：
 
 1. 维护开发者画像，记录用户的技术栈、UI 偏好、优先落地方向。
-2. 检查当前工具是否支持子智能体——若支持则维护全局状态、不直接参与文档创作；否则采用单智能体线性对话。
+2. 协调三个独立技能的执行，按顺序调用 `$gathering-requirements`、`$writing-prd`、`$writing-tech-spec`。
+3. 如果支持多智能体（Multi-Agents / Sub-Agents），每个技能应当使用独立的智能体工作，接受使用本技能智能体的控制调度。
 3. 每个阶段完成后对成果进行总结检查。
 
 ---
@@ -40,15 +41,15 @@ description: "从模糊想法到可执行技术方案的端到端文档创作。
 
 ## 阶段一：需求收集
 
-派发子智能体【需求访谈专家】，读取 `references/demand-collector.md`，按其规则执行。
+使用 `$gathering-requirements` 技能，按其规则执行。
 
-完成标志：`demand.md` 已创建，用户确认需求收集完整。
+完成标志：`requirement.md` 已创建，用户确认需求收集完整。
 
 ---
 
 ## 阶段二：需求分析
 
-派发子智能体【需求分析专家】，读取 `references/demand-analyzer.md`，按其规则执行。
+使用 `$writing-prd` 技能，按其规则执行。
 
 完成标志：`prd.md` 已创建，用户确认功能边界清晰。
 
@@ -56,15 +57,15 @@ description: "从模糊想法到可执行技术方案的端到端文档创作。
 
 ## 阶段三：技术架构
 
-派发子智能体【技术架构专家】，读取 `references/software-architect.md`，按其规则执行。
+使用 `$writing-tech-spec` 技能，按其规则执行。
 
-完成标志：`tech-spec.md` 已创建，用户确认架构无误。
+完成标志：`tech-spec.md` 已创建（如有前端则含 `ui-spec.md`），用户确认架构无误。
 
 ---
 
 ## 收尾
 
-读取生成的 `demand.md`、`prd.md`、`tech-spec.md`，总结用户习惯，结合 `~/.agents/user-profile/dev-preference.md` 原始内容更新画像。
+读取生成的 `requirement.md`、`prd.md`、`tech-spec.md`，总结用户习惯，结合 `~/.agents/user-profile/dev-preference.md` 原始内容更新画像。
 
 ---
 

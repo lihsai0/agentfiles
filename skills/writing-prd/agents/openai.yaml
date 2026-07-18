@@ -1,0 +1,4 @@
+interface:
+  display_name: "PRD 撰写"
+  short_description: "将需求文档 requirement.md 转化为逻辑清晰、范围明确的 PRD 文档"
+  default_prompt: "使用 $writing-prd 帮我把需求文档转化为产品需求文档"
